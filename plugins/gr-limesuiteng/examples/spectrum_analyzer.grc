@@ -57,7 +57,7 @@ blocks:
     gui_hint: 0,0,1,1
     label: RX Baseband [MHz]
     type: real
-    value: '805'
+    value: '1000'
   states:
     bus_sink: false
     bus_source: false
@@ -152,7 +152,7 @@ blocks:
   id: variable
   parameters:
     comment: ''
-    value: 20e6
+    value: 153.6e6
   states:
     bus_sink: false
     bus_source: false
@@ -166,17 +166,24 @@ blocks:
     affinity: ''
     alias: ''
     antenna: lna_path
+    calibrate_dciq: Disabled
     channel_indexes: '[0]'
     chip_index: '0'
     comment: ''
     custom_config_file: ''
     data_format: fc32
-    deviceHandleHint: Mini
+    deviceHandleHint: ''
     gain_generic: gain
+    gfir_bandwidth: '0'
+    link_format: i16
+    lms7002m_gain_lna: '0'
+    lms7002m_gain_pga: '0'
+    lms7002m_gain_tia: '-3'
     lpf: 20e6
     maxoutbuf: '0'
     minoutbuf: '0'
     nco_offset: nco*1e6
+    override_lms7002m_rx_gains: Disabled
     rf_freq: baseband*1e6
     rf_oversampling: auto
     sample_rate: samp_rate
@@ -195,7 +202,7 @@ blocks:
     bw: samp_rate
     comment: ''
     fc: baseband*1e6
-    fftsize: '4096'
+    fftsize: '16384'
     gui_hint: 3,0,2,2
     maxoutbuf: '0'
     minoutbuf: '0'
@@ -204,7 +211,7 @@ blocks:
     plotfreq: 'True'
     plottime: 'True'
     plotwaterfall: 'True'
-    rate: '10'
+    rate: '60'
     showports: 'False'
     showrf: 'True'
     type: complex
@@ -222,4 +229,4 @@ connections:
 
 metadata:
   file_format: 1
-  grc_version: v3.11.0.0git-705-g4ce72612
+  grc_version: 3.10.9.2
