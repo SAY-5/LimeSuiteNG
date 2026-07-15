@@ -1086,6 +1086,15 @@ OpStatus LimeSDR_Micro::OEMTest(OEMTestReporter* reporter)
 {
     TestData results;
     OEMTestData test("LimeSDR-Micro OEM Test");
+
+    uint16_t dac_value = 0xFFFF;
+    OpStatus status = la9310->eeprom.Read(0xFFFE, &dac_value, 2);
+    if (dac_value == 0xFFFF) // has never been set
+    {
+        uint16_t default_dac = 0xA1B8;
+        status = la9310->eeprom.Write(0xFFFE, &default_dac, 2);
+    }
+
     reporter->OnStart(test);
     bool pass = true;
     const bool rfPassed = RFTest(*reporter, results) == OpStatus::Success;
